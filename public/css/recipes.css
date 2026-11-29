@@ -1,30 +1,88 @@
 .page-recipes { --container: 1140px; }
-.page-recipes .nav-container { max-width: 1400px; min-height: 72px; }
-.page-recipes .logo { display: inline-flex; gap: .55rem; align-items: center; font-size: 19px; }
-.page-recipes .brand-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--primary); color: white; }
-.page-recipes .footer .brand-mark { background: var(--orange); color: var(--primary); }
-.page-recipes .nav-search { border-radius: 999px; white-space: nowrap; }
-.page-recipes .nav-links a.active::after { left: 0; bottom: -8px; width: 100%; height: 2px; border-radius: 0; transform: none; }
-.recipes-page > .section-heading { display: block; text-align: center; margin-bottom: 2.25rem; }
+.page-recipes .nav-container
+                     { max-width: 1400px; 
+                      min-height: 72px; }
+.page-recipes .logo { 
+                        display: inline-flex;
+                         gap: .55rem;
+                          align-items: center; 
+                          font-size: 19px; }
+
+.page-recipes .brand-mark { display: grid; 
+                           place-items: center;
+                           width: 2rem;
+                           height: 2rem; 
+                           border-radius: 50%;
+                           background: var(--primary);
+                           color: white; }
+
+.page-recipes .footer .brand-mark 
+                     { background: var(--orange);
+                      color: var(--primary); }
+.page-recipes .nav-search
+                      { border-radius: 999px; 
+                        white-space: nowrap; }
+.page-recipes .nav-links a.active::after { left: 0; 
+                                          bottom: -8px;
+                                          width: 100%; 
+                                          height: 2px; 
+                                          border-radius: 0; 
+                                          transform: none; }
+.recipes-page > .section-heading { display: block;
+                                  text-align: center;
+                                  margin-bottom: 2.25rem; }
 .recipes-page h1 { color: var(--primary); font: 600 clamp(2.35rem, 5vw, 3.65rem)/1.1 var(--heading-font); margin-top: .65rem; }
-.recipes-search-panel { padding: clamp(1rem, 3vw, 2rem); background: white; border: 1px solid var(--border); border-radius: 18px; }
-.recipes-search-panel .search-form { max-width: none; box-shadow: none; }
-.recipes-search-panel select { min-width: 0; font: inherit; color: var(--primary); border: 1px solid var(--border); padding: .65rem; border-radius: 8px; background: var(--cream); }
-.recipes-filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+
+.recipes-search-panel { padding: clamp(1rem, 3vw, 2rem); background: white;
+                       border: 1px solid var(--border);
+                       border-radius: 18px; }
+.recipes-search-panel .search-form { max-width: none;
+                                    box-shadow: none; }
+.recipes-search-panel select { min-width: 0; 
+                              font: inherit;
+                              color: var(--primary);
+                              border: 1px solid var(--border);
+                              padding: .65rem; border-radius: 8px;
+                              background: var(--cream); }
+.recipes-filter-row { display: flex;
+                     align-items: center;
+                     flex-wrap: wrap; 
+                     gap: .75rem;
+                     margin-top: 1rem; }
+
 .recipes-filter-row button { background: transparent; }
-.recipes-results-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 2.75rem 0 1.25rem; }
+
+.recipes-results-heading { display: flex; 
+                          justify-content: space-between;
+                          align-items: end;
+                          gap: 1rem;
+                          margin: 2.75rem 0 1.25rem; }
+
 .recipes-results-heading h2 { color: var(--primary); font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--heading-font); overflow-wrap: anywhere; }
-#recipesCount { color: var(--muted); white-space: nowrap; }
+#recipesCount { color: var(--muted);
+               white-space: nowrap; }
+
 #recipesContainer { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-#recipesContainer .recipe-image { height: auto; aspect-ratio: 1.2; }
-#recipesContainer .recipe-card { display: flex; flex-direction: column; }
-#recipesContainer .recipe-info { display: flex; flex: 1; flex-direction: column; }
-#recipesContainer .recipe-card-bottom { margin-top: auto; justify-content: flex-end; }
-#loadMoreRecipes { display: block; margin: 1.75rem auto 0; }
+#recipesContainer .recipe-image { height: auto;
+                                 aspect-ratio: 1.2; }
+#recipesContainer .recipe-card { display: flex; 
+                                flex-direction: column; }
+#recipesContainer .recipe-info { display: flex; 
+                                flex: 1; flex-direction: column; }
+#recipesContainer .recipe-card-bottom { margin-top: auto; 
+                                       justify-content: flex-end; }
+#loadMoreRecipes { display: block; 
+                  margin: 1.75rem auto 0; }
 #loadMoreRecipes[hidden] { display: none; }
-.page-recipes .footer-main { grid-template-columns: 1.55fr .8fr .8fr 1.1fr; gap: clamp(1.5rem, 4vw, 3.5rem); }
-.page-recipes .footer-cta p { color: #c4d0c8; }
-.page-recipes .footer-cta a { align-self: start; border: 1px solid #698177; border-radius: 999px; padding: .65rem 1.1rem; color: white; font-weight: 700; }
+.page-recipes .footer-main { grid-template-columns: 1.55fr .8fr .8fr 1.1fr;
+                            gap: clamp(1.5rem, 4vw, 3.5rem); }
+.page-recipes .footer-cta p { 
+                             color: #c4d0c8; }
+.page-recipes .footer-cta a { align-self: start;
+                             border: 1px solid #698177; 
+                             border-radius: 999px;
+                             padding: .65rem 1.1rem;
+                             color: white; font-weight: 700; }
 @media (max-width: 1000px) {
     .page-recipes .nav-search { display: none; }
     #recipesContainer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
