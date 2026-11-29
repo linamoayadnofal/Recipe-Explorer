@@ -1,16 +1,41 @@
-.planner-heading { text-align: center; margin-bottom: clamp(2rem, 6vw, 4.5rem); }
-.planner-heading h1 { color: var(--primary); font: 600 clamp(2.35rem, 5vw, 4rem)/1.1 var(--heading-font); margin-bottom: .8rem; }
+.planner-heading { text-align: center;
+                  margin-bottom: clamp(2rem, 6vw, 4.5rem); }
+.planner-heading h1 { color: var(--primary);
+                     font: 600 clamp(2.35rem, 5vw, 4rem)/1.1 var(--heading-font); 
+                     margin-bottom: .8rem; }
+
 .planner-heading p, #plannerStatus, #pickerStatus { color: var(--muted); }
-.planner-toolbar, .planner-toolbar > div, .picker-top, .picker-search { display: flex; align-items: center; gap: .65rem; }
-.planner-toolbar, .picker-top { justify-content: space-between; flex-wrap: wrap; }
+.planner-toolbar, .planner-toolbar > div, .picker-top, .picker-search { display: flex; 
+                                                                       align-items: center;
+                                                                       gap: .65rem; }
+.planner-toolbar, .picker-top { justify-content: space-between; 
+                               flex-wrap: wrap; }
+
 .planner-toolbar { margin-bottom: .85rem; color: var(--primary); }
-.planner-toolbar button, .picker-top button, .planner-table button { background: var(--white); color: var(--primary); border: 1px solid var(--border); border-radius: .55rem; padding: .45rem .65rem; }
+
+.planner-toolbar button, .picker-top button, .planner-table button { background: var(--white);
+                                                                    color: var(--primary); 
+                                                                    border: 1px solid var(--border); 
+                                                                    border-radius: .55rem; 
+                                                                    padding: .45rem .65rem; }
 #plannerStatus:not(:empty) { margin-bottom: .75rem; }
-.planner-table-wrap { overflow-x: auto; margin-inline: -.3rem; }
-.planner-table { width: 100%; min-width: 880px; border-collapse: separate; border-spacing: .55rem; table-layout: fixed; }
-.planner-table th { text-align: left; padding: .2rem .5rem; color: var(--primary); font-size: .9rem; }
+.planner-table-wrap { overflow-x: auto; 
+                     margin-inline: -.3rem; }
+
+.planner-table { width: 100%; min-width: 880px; 
+                border-collapse: separate; 
+                border-spacing: .55rem; 
+                table-layout: fixed; }
+
+.planner-table th { text-align: left; 
+                   padding: .2rem .5rem;
+                   color: var(--primary); 
+                   font-size: .9rem; }
+
 .planner-table th small { display: block; color: var(--muted); font-weight: 400; }
+
 .planner-table td { vertical-align: top; }
+
 .planner-slot {
     display: flex;
     flex-direction: column;
@@ -36,11 +61,34 @@
     font-size: .8rem;
 }
 .planner-add:hover { background: #edf2ea; }
-.planner-plus { display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: #e2ebe3; font-size: 1rem; }
-.planner-recipe { position: relative; min-height: 6.8rem; overflow: hidden; background: var(--white); border-radius: .5rem; }
-.planner-recipe img { display: block; width: 100%; height: 3.9rem; object-fit: cover; }
-.planner-slot-controls { position: absolute; top: .3rem; right: .3rem; display: flex; gap: .25rem; }
-.planner-slot-controls button { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--white); color: var(--primary); line-height: 1; }
+.planner-plus { display: grid;
+               place-items: center;
+               width: 1.65rem; 
+               height: 1.65rem;
+               border-radius: 50%;
+               background: #e2ebe3;
+               font-size: 1rem; }
+.planner-recipe { position: relative;
+                 min-height: 6.8rem; 
+                 overflow: hidden; 
+                 background: var(--white); border-radius: .5rem; }
+
+.planner-recipe img { display: block;
+                     width: 100%;
+                     height: 3.9rem; 
+                     object-fit: cover; }
+.planner-slot-controls { position: absolute;
+                        top: .3rem;
+                        right: .3rem;
+                        display: flex; 
+                        gap: .25rem; }
+.planner-slot-controls button { display: grid; 
+                               place-items: center;
+                               width: 1.45rem;
+                               height: 1.45rem;
+                               border-radius: 50%;
+                               background: var(--white); color: var(--primary); line-height: 1; }
+
 .planner-slot-controls button:hover { background: #e2ebe3; }
 .planner-recipe-info { padding: .4rem; }
 .planner-recipe:not(:has(img)) .planner-recipe-info { padding-top: 2rem; }
