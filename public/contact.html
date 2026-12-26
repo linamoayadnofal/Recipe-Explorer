@@ -64,31 +64,54 @@
             <section class="contact-panel" aria-labelledby="contactFormHeading">
                 <h2 id="contactFormHeading">Send us a note</h2>
                 <p class="contact-hint">All fields marked with an asterisk are required.</p>
-                <form id="contactForm" action="/api/contact" method="post">
-                    <div class="contact-fields">
-                        <label>Full name *
-                            <input name="name" autocomplete="name" maxlength="100" placeholder="Your full name" required>
-                        </label>
-                        <label>Email address *
-                            <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
-                        </label>
-                    </div>
-                    <label>Subject *
-                        <select name="subject" required>
-                            <option value="" selected disabled>What can we help with?</option>
-                            <option>Recipe suggestion</option>
-                            <option>Question</option>
-                            <option>Website feedback</option>
-                            <option>Other</option>
-                        </select>
-                    </label>
-                    <label>Message *
-                        <textarea name="message" rows="6" maxlength="3000" placeholder="Tell us what’s on your mind…" required></textarea>
-                    </label>
-                    <p class="contact-hint">Messages are saved by Recipe Explorer.</p>
-                    <button class="primary-button" type="submit">Submit message <span aria-hidden="true">→</span></button>
-                    <p id="contactStatus" role="status"></p>
-                </form>
+                
+<form id="contactForm"
+      action="https://api.web3forms.com/submit"
+      method="POST">
+
+    <!-- Replace with your Web3Forms Access Key -->
+    <input type="hidden" name="access_key" value="bf662180-2ccc-4cfa-96c6-bdb7eaafe7e6">
+
+    <input type="hidden" name="from_name" value="Recipe Explorer">
+
+    <input type="checkbox" name="botcheck" style="display: none;">
+
+    <div class="contact-fields">
+        <label>Full name *
+            <input name="name" autocomplete="name"
+                   maxlength="100" placeholder="Your full name" required>
+        </label>
+
+        <label>Email address *
+            <input name="email" type="email" autocomplete="email"
+                   maxlength="254" placeholder="you@example.com" required>
+        </label>
+    </div>
+
+    <label>Subject *
+        <select name="subject" required>
+            <option value="" selected disabled>What can we help with?</option>
+            <option>Recipe suggestion</option>
+            <option>Question</option>
+            <option>Website feedback</option>
+            <option>Other</option>
+        </select>
+    </label>
+
+    <label>Message *
+        <textarea name="message" rows="6" maxlength="3000"
+                  placeholder="Tell us what’s on your mind…" required></textarea>
+    </label>
+
+    <p class="contact-hint">Your message will be sent to our team.</p>
+
+    <button class="primary-button" type="submit">
+        Submit message <span aria-hidden="true">→</span>
+    </button>
+
+    <p id="contactStatus" role="status"></p>
+</form>
+
             </section>
         </div>
     </main>
