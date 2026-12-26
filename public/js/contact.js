@@ -1,17 +1,14 @@
+
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("contactForm");
     const status = document.getElementById("contactStatus");
     const submit = form.querySelector('[type="submit"]');
 
-    form.addEventListener("submit", async event => {
+    form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        const fields = Object.fromEntries(
-            Array.from(new FormData(form), ([key, value]) => [key, value.trim()])
-        );
 
-        if (!fields.name || !fields.email || !fields.subject || !fields.message) {
-            status.dataset.state = "error";
-            status.textContent = "Complete all required fields.";
+        if (!form.checkValidity()) {
+            form.reportValidity();
             return;
         }
 
@@ -20,26 +17,45 @@ document.addEventListener("DOMContentLoaded", () => {
         status.textContent = "Sending your message…";
 
         try {
-            const response = await fetch(form.action, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(fields)
-            });
-            const data = await response.json();
-            if (!response.ok) {
-                throw new Error(data.message || "Unable to send the message.");
+            const fields = Object.fromEntries(
+                new FormData(form).entries()
+            );
+
+            const response = await fetch(
+                "https://api.web3forms.com/submit",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(fields)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to send your message."
+                );
             }
 
             form.reset();
             status.dataset.state = "success";
-            status.textContent = "Thanks! Your message was received.";
+            status.textContent =
+                "Thank you! Your message was sent successfully.";
+
         } catch (error) {
+            console.error("Contact form error:", error);
+
             status.dataset.state = "error";
-            status.textContent = error instanceof SyntaxError
-                ? "The contact service is unavailable. Please try again."
-                : error.message || "Unable to send the message.";
+            status.textContent =
+                error.message || "Unable to send your message. Please try again.";
+
         } finally {
             submit.disabled = false;
         }
     });
 });
+
