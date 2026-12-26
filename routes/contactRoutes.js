@@ -93,7 +93,22 @@ router.post("/", async (req, res) => {
             }
         );
 
-        const result = await response.json();
+        const responseText = await response.text();
+
+       console.log("Web3Forms status:", response.status);
+       console.log("Web3Forms response:", responseText);
+
+      let result;
+
+try {
+    result = JSON.parse(responseText);
+} catch (error) {
+    console.error("Invalid Web3Forms response:", responseText);
+
+    return res.status(502).json({
+        message: "Email service returned an invalid response."
+    });
+}
 
         if (!response.ok || !result.success) {
             console.error("Web3Forms error:", result);
