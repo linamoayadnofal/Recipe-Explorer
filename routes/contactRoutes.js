@@ -55,12 +55,14 @@ router.post("/", async (req, res) => {
             receivedAt: new Date().toISOString()
         };
 
-        // Save message locally
-        await appendFile(
-            inbox,
-            JSON.stringify(entry) + "\n",
-            { mode: 0o600 }
-        );
+      // Save message locally
+await mkdir(path.dirname(inbox), { recursive: true });
+
+await appendFile(
+    inbox,
+    JSON.stringify(entry) + "\n",
+    { mode: 0o600 }
+);
 
         // Check Web3Forms key
         const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
