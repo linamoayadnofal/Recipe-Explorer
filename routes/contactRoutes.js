@@ -8,7 +8,8 @@ const inbox = path.join(__dirname, "../data/contact-messages.jsonl");
 
 router.post("/", async (req, res) => {
     const fields = ["name", "email", "message"];
-
+    console.log("CONTACT ROUTE VERSION 2 - EMAIL TEST");
+    
     if (!fields.every(field => typeof req.body?.[field] === "string")) {
         return res.status(400).json({
             message: "Complete all three fields."
